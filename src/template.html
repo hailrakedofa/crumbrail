@@ -54,6 +54,20 @@
       <div id="output"></div>
       <div class="export"><button type="button" id="copy" class="action">Copy recipe</button><button type="button" id="save" class="quiet download">Save .txt</button></div>
       <p id="status" class="small status" role="status"></p>
+      <details id="split-panel" class="split-panel">
+        <summary>Split into cooking batches</summary>
+        <p id="capacity-help" class="small">How many servings fit in one pan, bowl or mixer? Use a limit you already know. Each batch uses exact amounts, even in Kitchen measures.</p>
+        <label for="capacity" class="field-label">Maximum servings per batch</label>
+        <input id="capacity" type="text" maxlength="13" spellcheck="false" aria-describedby="capacity-help capacity-error">
+        <span id="capacity-error" class="field-error"></span>
+        <p id="split-summary" class="split-summary" aria-live="polite"></p>
+        <div id="split-groups" class="split-groups"></div>
+        <div id="split-notes"></div>
+        <div class="export">
+          <button type="button" id="copy-plan" class="action" disabled>Copy batch plan</button>
+          <button type="button" id="save-plan" class="quiet download" disabled>Save batch plan .txt</button>
+        </div>
+      </details>
     </section>
   </div>
   <details class="support"><summary>How Crumbrail chooses a kitchen measure</summary><div class="supportbody"><p>Crumbrail rounds to the nearest step in the <em>same unit</em>: ⅛ tsp and cup, ¼ tbsp, 1 g and mL, 0.01 kg and L, 0.1 oz, ⅛ fl oz, 1/16 lb, and half a piece. Exactly halfway goes up. Unknown units and results that would round to zero stay exact.</p><p>It does not guess conversions, weights, pan sizes, cook times, or food safety. Use exact amounts if you are sensitive to small differences. Your draft stays on this device when local browser storage is available.</p></div></details>

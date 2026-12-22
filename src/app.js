@@ -4,14 +4,14 @@
   const box=$('ingredients'), storeKey='crumbrail.recipe.v1';
   const fields=[$('name'),$('from'),$('to'),box];
   const standard={...examples.oat,mode:'measure'};
-  let state={...standard}, data=null, undo=null, statusTimer=0;
+  let state={...standard}, data=null, split=null, undo=null, statusTimer=0, copySource=$('copy');
   function readSaved() {
     try {
       const x=JSON.parse(localStorage.getItem(storeKey));
       if (x && typeof x.title==='string' && x.title.length<=100 &&
         typeof x.from==='string'&& x.from.length<=13 && typeof x.to==='string'&&x.to.length<=13 &&
         typeof x.lines==='string'&&x.lines.length<=16000 && ['exact','measure'].includes(x.mode))
-        return x;
+        return {...x,batchCap:typeof x.batchCap==='string'&&x.batchCap.length<=13?x.batchCap:x.from};
     } catch { /* Private mode or file origins can disable storage. */ }
     return standard;
   }
@@ -28,7 +28,8 @@
     return n;
   };
   function setState(x) {
-    state={...x};
+    state={...x,batchCap:x.batchCap??x.from};
+    $('capacity').value=state.batchCap;
     [$('name').value,$('from').value,$('to').value,box.value]=[x.title,x.from,x.to,x.lines];
     $(x.mode).checked=true;
     render();
@@ -98,6 +99,43 @@
     }
     t.append(food,rail(r,rounded),right);return t;
   }
+  function renderSplit() {
+    split = null;
+    const panel = $('split-panel'), groups = $('split-groups'), notes = $('split-notes');
+    $('copy-plan').disabled = $('save-plan').disabled = true;
+    groups.replaceChildren(); notes.replaceChildren();
+    if (!panel.open) return;
+    let cap;
+    try { cap = core.servings(state.batchCap); } catch { /* Show a field-level error. */ }
+    $('capacity').setAttribute('aria-invalid', String(!cap));
+    $('capacity-error').textContent = cap ? '' : 'Enter a per-batch limit from ¼ to 1,000 servings.';
+    if (!data || !cap) {
+      $('split-summary').textContent = !data ? 'Enter a valid recipe and serving counts to plan batches.' : '';
+      return;
+    }
+    split = core.batchPlan(data.from, data.to, cap, data.rows);
+    $('split-summary').textContent = split.count === 1
+      ? 'One batch fits your limit: ' + core.servingsLabel(split.total) + '.'
+      : split.count + ' batches · ' + core.servingsLabel(split.total) + ' total';
+    for (const g of split.groups) {
+      const card = node('div','split-group'), head = node('header');
+      head.append(node('h3','',core.groupLabel(g)), node('p','',core.groupSize(g)));
+      const list = node('ul','split-items');
+      for (const item of g.items) {
+        const li = node('li');
+        li.append(node('span','',item.name), node('strong','',item.display));
+        list.append(li);
+      }
+      card.append(head,list); groups.append(card);
+    }
+    if (split.notes.length) {
+      const list = node('ul','split-notes-list');
+      for (const n of split.notes) list.append(node('li','',n));
+      notes.append(node('h3','split-notes-heading','Recipe notes'),list);
+    }
+    $('copy-plan').disabled = $('save-plan').disabled = false;
+  }
+  $('split-panel').addEventListener('toggle',renderSplit);
   function render() {
     const rounded=state.mode==='measure';
     $('mode-info').textContent=rounded?'Practical amounts in the same units. Any change of at least 5% is highlighted.':'Exact fractions for every ingredient. No kitchen rounding.';
@@ -106,6 +144,7 @@
     out.replaceChildren(); summary.replaceChildren(); showErrors(result.errors);
     const hasNumber=result.items.some(r=>!r.note);
     data=from&&to&&hasNumber&&!result.errors.length?{...state,from,to,rows:result.items.map(r=>core.scale(r,core.div(to,from)))}:null;
+    renderSplit();
     $('copy').disabled=!data;$('save').disabled=!data;
     $('scale-key').hidden=!data;$('scale-key').querySelector('.round-mark').parentElement.hidden=!rounded;
     $('ratio').textContent=from&&to?core.format(core.div(to,from))+'×':'—';
@@ -124,10 +163,13 @@
     out.append(fragment);
   }
   function edits() {
-    state={title:$('name').value,from:$('from').value,to:$('to').value,lines:box.value,mode:$('measure').checked?'measure':'exact'};
+    state={title:$('name').value,from:$('from').value,to:$('to').value,lines:box.value,batchCap:$('capacity').value,mode:$('measure').checked?'measure':'exact'};
     saveDraft();render();
   }
   fields.forEach(e=>e.addEventListener('input',edits));
+  $('capacity').addEventListener('input',()=>{
+    state.batchCap=$('capacity').value;saveDraft();renderSplit();
+  });
   document.querySelectorAll('[name=mode]').forEach(e=>e.addEventListener('change',edits));
   function replace(next,msg){
     undo={...state}; $('undo').hidden=false;
@@ -147,19 +189,24 @@
     try {core.servings(str);}catch{show('That shortcut would exceed the serving range.');return;}
     $('to').value=str;edits();
   }));
-  $('copy').addEventListener('click',async ()=>{
-    if(!data)return;
-    const value=core.plain(data);
-    try {await navigator.clipboard.writeText(value);show('Recipe copied.');}
-    catch { $('copy-field').value=value; $('copy-dialog').showModal(); $('copy-field').focus(); $('copy-field').select(); }
-  });
-  $('copy-dialog').addEventListener('close',()=>$('copy').focus());
-  $('save').addEventListener('click',()=>{
-    if(!data)return;
-    const file=(data.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,72)||'scaled-recipe')+'.txt';
-    const url=URL.createObjectURL(new Blob([core.plain(data)],{type:'text/plain;charset=utf-8'}));
-    const a=node('a');a.href=url;a.download=file;document.body.append(a);a.click();a.remove();
-    setTimeout(()=>URL.revokeObjectURL(url),3000);show('Recipe text prepared for download.');
-  });
+  async function copyText(source,value,isPlan) {
+    copySource=source;
+    try {await navigator.clipboard.writeText(value);show(isPlan?'Batch plan copied.':'Recipe copied.');}
+    catch {
+      $('copy-title').textContent=isPlan?'Copy your batch plan':'Copy your recipe';
+      $('copy-field').value=value; $('copy-dialog').showModal(); $('copy-field').focus(); $('copy-field').select();
+    }
+  }
+  $('copy').addEventListener('click',()=>{if(data)copyText($('copy'),core.plain(data),false);});
+  $('copy-plan').addEventListener('click',()=>{if(split)copyText($('copy-plan'),core.batchText(data.title,split),true);});
+  $('copy-dialog').addEventListener('close',()=>copySource.focus());
+  function downloadText(value,isPlan) {
+    const base=data.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,72)||'scaled-recipe';
+    const url=URL.createObjectURL(new Blob([value],{type:'text/plain;charset=utf-8'}));
+    const a=node('a');a.href=url;a.download=base+(isPlan?'-batches':'')+'.txt';document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),3000);show(isPlan?'Batch plan prepared for download.':'Recipe text prepared for download.');
+  }
+  $('save').addEventListener('click',()=>{if(data)downloadText(core.plain(data),false);});
+  $('save-plan').addEventListener('click',()=>{if(split)downloadText(core.batchText(data.title,split),true);});
   setState(readSaved());
 })();

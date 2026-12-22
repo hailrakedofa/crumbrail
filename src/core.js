@@ -126,6 +126,48 @@ const Crumbrail = (() => {
         (isRounded&&r.delta.n!==0n?' (exact: '+label(r,r.exact)+')':'')),
     ].join('\n')+'\n';
   }
-  return {f,mul,div,cmp,number,label,format,servings,amountPrefix,recipe,scale,plain};
+  // Group repeated full batches instead of expanding up to 4,000 copies.
+  // Always scale from the original rational amount, never a rounded total.
+  function batchPlan(from, to, capacity, rows) {
+    for (const count of [from,to,capacity]) {
+      if (cmp(count,f(1,4)) < 0 || cmp(count,f(1000)) > 0) throw RangeError('Use a serving count from ¼ to 1,000.');
+    }
+    const ratio = div(to, capacity);
+    const full = Number(ratio.n / ratio.d);
+    const remainder = sub(to, mul(capacity, f(full)));
+    const groups = [];
+    const ingredients = rows.filter(r => !r.note);
+    function addGroup(count, start, size) {
+      const factor = div(size, from);
+      const items = ingredients.map(r => {
+        const quantity = mul(r.amount, factor);
+        return {name: r.name, quantity, display: label(r, quantity)};
+      });
+      groups.push({count, start, servings: size, items});
+    }
+    if (full) addGroup(full, 1, capacity);
+    if (remainder.n) addGroup(1, full + 1, remainder);
+    return {total: to, capacity, count: full + (remainder.n ? 1 : 0), groups,
+      notes: rows.filter(r => r.note).map(r => r.name)};
+  }
+  const servingsLabel = a => format(a) + (cmp(a, f(1)) <= 0 ? ' serving' : ' servings');
+  function groupLabel(g) {
+    return g.count === 1 ? 'Batch ' + g.start : 'Batches ' + g.start + '–' + (g.start + g.count - 1);
+  }
+  function groupSize(g) { return servingsLabel(g.servings) + (g.count > 1 ? ' each' : ''); }
+  function batchText(title, plan) {
+    const lines = [title.trim() || 'Batch plan',
+      servingsLabel(plan.total) + ' total · Up to ' + servingsLabel(plan.capacity) +
+      ' per batch · ' + plan.count + (plan.count === 1 ? ' batch' : ' batches'),
+      'Exact quantities for each batch.'];
+    for (const g of plan.groups) {
+      lines.push('', groupLabel(g) + ' · ' + groupSize(g));
+      for (const item of g.items) lines.push(item.display + ' ' + item.name);
+    }
+    if (plan.notes.length) lines.push('', 'Recipe notes', ...plan.notes);
+    return lines.join('\n') + '\n';
+  }
+  return {f,mul,div,cmp,number,label,format,servings,amountPrefix,recipe,scale,plain,
+    batchPlan,batchText,servingsLabel,groupLabel,groupSize};
 })();
 if (typeof module==='object' && module.exports) module.exports=Crumbrail;

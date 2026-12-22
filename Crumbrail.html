@@ -21,7 +21,7 @@ button{font:inherit;cursor:pointer}.quiet,.action{border:1px solid #bfae9f;backg
 #batch-summary{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:6px 0 7px}.batch-name{font-weight:700;overflow-wrap:anywhere}.summary-badge{font:680 10px var(--mono);letter-spacing:.03em;color:#584f53}
 .scale-key{display:flex;gap:6px 12px;align-items:center;flex-wrap:wrap;font-size:11px;color:var(--muted);margin:9px 0 2px}.scale-key span{display:flex;align-items:center;gap:4px}.scale-key i{width:8px;height:8px;display:inline-block}.base-mark{background:#9e8f88}.exact-mark{background:#553755;border-radius:1px}.round-mark{border:2px solid #668239;border-radius:50%}.per-row{margin-left:auto}
 .ingredient{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr) minmax(105px,.6fr);gap:8px;align-items:center;min-height:47px;padding:7px 0;border-bottom:1px solid #e7ddd0}.ingredient .food{font-weight:670;font-size:13px;overflow-wrap:anywhere}.measure{min-width:0;text-align:right;overflow-wrap:anywhere}.measure strong{display:block;font:700 19px/1.1 var(--serif);font-variant-numeric:tabular-nums}.measure .small{display:block;margin-top:3px;font-size:10px}.measure .warn{color:#8a3323;font-weight:720}.rail{height:12px;position:relative;background:repeating-linear-gradient(90deg,transparent 0 calc(12.5% - 1px),#b9a99f calc(12.5% - 1px) 12.5%);border-bottom:1px solid #c8b7aa;margin:0 4px}.rail i{position:absolute;top:1px;width:7px;height:9px;transform:translateX(-50%)}.rail .original{background:#9e8f88}.rail .exact{background:#553755;border-radius:1px}.rail .rounded{background:var(--lime);border:2px solid #567029;border-radius:50%;width:10px;height:10px;top:0}.rail .rounded.coincide{width:9px;height:9px;top:-6px}.rail .whisker{height:3px;background:#718946;top:10px;transform:none}
-.noteline{display:flex;gap:8px;color:var(--muted);font-size:12px;padding:9px 0;border-bottom:1px solid #e7ddd0}.noteline b{color:#714c62}.empty{padding:20px 2px 24px;color:var(--muted);max-width:45ch}.export{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.status{min-height:17px;margin-top:5px}.status:not(:empty){font-weight:650;color:#40572b}
+.noteline{display:flex;gap:8px;color:var(--muted);font-size:12px;padding:9px 0;border-bottom:1px solid #e7ddd0}.noteline span{min-width:0;overflow-wrap:anywhere}.noteline b{color:#714c62}.empty{padding:20px 2px 24px;color:var(--muted);max-width:45ch}.export{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.status{min-height:17px;margin-top:5px}.status:not(:empty){font-weight:650;color:#40572b}
 .support{border-top:1px solid #cabbaf;margin-top:19px;padding-top:11px}.support summary{font-size:13px;font-weight:700;cursor:pointer}.supportbody{font-size:13px;color:var(--muted);max-width:76ch}.supportbody p{margin-top:7px}footer{display:flex;justify-content:space-between;gap:15px;margin-top:21px;padding-bottom:18px;color:var(--muted)}
 dialog{max-width:min(470px,calc(100% - 24px));border:1px solid #a990a2;border-radius:12px;background:var(--paper);color:var(--ink);padding:17px}dialog::backdrop{background:#251d2ab0}dialog h2{margin-bottom:8px}dialog p{margin-bottom:8px;color:var(--muted)}dialog form{margin-top:8px}
 @media(max-width:900px){.page{width:calc(100% - 36px)}.intro{grid-template-columns:minmax(0,1fr) minmax(160px,.6fr)}.work{grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr)}.card{padding:15px}.ingredient{grid-template-columns:minmax(0,.8fr) minmax(0,.6fr) minmax(96px,.8fr)}}
@@ -29,6 +29,7 @@ dialog{max-width:min(470px,calc(100% - 24px));border:1px solid #a990a2;border-ra
 @media(max-width:355px){.per-row{margin-left:0}.ingredient{grid-template-columns:minmax(0,1fr) minmax(75px,.8fr)}.ingredient .rail{grid-column:1/-1;grid-row:2;margin-bottom:3px}.ingredient .measure{grid-column:2;grid-row:1}.edition{font-size:8px}.factor .tiny{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.quiet:active{transform:none}}
 
+.split-panel{margin-top:9px;border-top:1px solid var(--line);padding-top:12px}.split-panel summary{cursor:pointer;font-weight:720;font-size:14px}.split-panel>p.small{margin-top:8px;max-width:61ch}.split-panel input{max-width:11rem}.split-summary{margin-top:12px;font-weight:720}.split-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:9px;margin-top:6px}.split-group{min-width:0;border:1px solid var(--line);border-radius:8px;padding:10px;background:#f8f1e6}.split-group h3{font:700 21px/1.1 var(--serif);margin:0}.split-group header{border-bottom:1px solid var(--line);padding-bottom:6px}.split-group header p{font-size:12px;color:var(--muted);margin-top:2px}.split-items,.split-notes-list{margin:0;padding:0;list-style:none}.split-items li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:6px;font-size:13px;padding-block:5px;overflow-wrap:anywhere}.split-items li+li{border-top:1px solid #e8dece}.split-items strong{text-align:right}.split-notes-heading{font-size:13px;margin:9px 0 2px}.split-notes-list{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.split-notes-list li+li{margin-top:3px}
 .result-jump{display:none}@media(max-width:680px){.result-jump{display:inline-block;color:#5a364b;font-weight:700;font-size:12px;margin:5px 0 0;padding-block:4px}}
 </style>
 </head>
@@ -78,6 +79,20 @@ dialog{max-width:min(470px,calc(100% - 24px));border:1px solid #a990a2;border-ra
       <div id="output"></div>
       <div class="export"><button type="button" id="copy" class="action">Copy recipe</button><button type="button" id="save" class="quiet download">Save .txt</button></div>
       <p id="status" class="small status" role="status"></p>
+      <details id="split-panel" class="split-panel">
+        <summary>Split into cooking batches</summary>
+        <p id="capacity-help" class="small">How many servings fit in one pan, bowl or mixer? Use a limit you already know. Each batch uses exact amounts, even in Kitchen measures.</p>
+        <label for="capacity" class="field-label">Maximum servings per batch</label>
+        <input id="capacity" type="text" maxlength="13" spellcheck="false" aria-describedby="capacity-help capacity-error">
+        <span id="capacity-error" class="field-error"></span>
+        <p id="split-summary" class="split-summary" aria-live="polite"></p>
+        <div id="split-groups" class="split-groups"></div>
+        <div id="split-notes"></div>
+        <div class="export">
+          <button type="button" id="copy-plan" class="action" disabled>Copy batch plan</button>
+          <button type="button" id="save-plan" class="quiet download" disabled>Save batch plan .txt</button>
+        </div>
+      </details>
     </section>
   </div>
   <details class="support"><summary>How Crumbrail chooses a kitchen measure</summary><div class="supportbody"><p>Crumbrail rounds to the nearest step in the <em>same unit</em>: ⅛ tsp and cup, ¼ tbsp, 1 g and mL, 0.01 kg and L, 0.1 oz, ⅛ fl oz, 1/16 lb, and half a piece. Exactly halfway goes up. Unknown units and results that would round to zero stay exact.</p><p>It does not guess conversions, weights, pan sizes, cook times, or food safety. Use exact amounts if you are sensitive to small differences. Your draft stays on this device when local browser storage is available.</p></div></details>
@@ -212,7 +227,49 @@ const Crumbrail = (() => {
         (isRounded&&r.delta.n!==0n?' (exact: '+label(r,r.exact)+')':'')),
     ].join('\n')+'\n';
   }
-  return {f,mul,div,cmp,number,label,format,servings,amountPrefix,recipe,scale,plain};
+  // Group repeated full batches instead of expanding up to 4,000 copies.
+  // Always scale from the original rational amount, never a rounded total.
+  function batchPlan(from, to, capacity, rows) {
+    for (const count of [from,to,capacity]) {
+      if (cmp(count,f(1,4)) < 0 || cmp(count,f(1000)) > 0) throw RangeError('Use a serving count from ¼ to 1,000.');
+    }
+    const ratio = div(to, capacity);
+    const full = Number(ratio.n / ratio.d);
+    const remainder = sub(to, mul(capacity, f(full)));
+    const groups = [];
+    const ingredients = rows.filter(r => !r.note);
+    function addGroup(count, start, size) {
+      const factor = div(size, from);
+      const items = ingredients.map(r => {
+        const quantity = mul(r.amount, factor);
+        return {name: r.name, quantity, display: label(r, quantity)};
+      });
+      groups.push({count, start, servings: size, items});
+    }
+    if (full) addGroup(full, 1, capacity);
+    if (remainder.n) addGroup(1, full + 1, remainder);
+    return {total: to, capacity, count: full + (remainder.n ? 1 : 0), groups,
+      notes: rows.filter(r => r.note).map(r => r.name)};
+  }
+  const servingsLabel = a => format(a) + (cmp(a, f(1)) <= 0 ? ' serving' : ' servings');
+  function groupLabel(g) {
+    return g.count === 1 ? 'Batch ' + g.start : 'Batches ' + g.start + '–' + (g.start + g.count - 1);
+  }
+  function groupSize(g) { return servingsLabel(g.servings) + (g.count > 1 ? ' each' : ''); }
+  function batchText(title, plan) {
+    const lines = [title.trim() || 'Batch plan',
+      servingsLabel(plan.total) + ' total · Up to ' + servingsLabel(plan.capacity) +
+      ' per batch · ' + plan.count + (plan.count === 1 ? ' batch' : ' batches'),
+      'Exact quantities for each batch.'];
+    for (const g of plan.groups) {
+      lines.push('', groupLabel(g) + ' · ' + groupSize(g));
+      for (const item of g.items) lines.push(item.display + ' ' + item.name);
+    }
+    if (plan.notes.length) lines.push('', 'Recipe notes', ...plan.notes);
+    return lines.join('\n') + '\n';
+  }
+  return {f,mul,div,cmp,number,label,format,servings,amountPrefix,recipe,scale,plain,
+    batchPlan,batchText,servingsLabel,groupLabel,groupSize};
 })();
 if (typeof module==='object' && module.exports) module.exports=Crumbrail;
 </script>
@@ -228,14 +285,14 @@ if (typeof module==='object' && module.exports) module.exports=Crumbrail;
   const box=$('ingredients'), storeKey='crumbrail.recipe.v1';
   const fields=[$('name'),$('from'),$('to'),box];
   const standard={...examples.oat,mode:'measure'};
-  let state={...standard}, data=null, undo=null, statusTimer=0;
+  let state={...standard}, data=null, split=null, undo=null, statusTimer=0, copySource=$('copy');
   function readSaved() {
     try {
       const x=JSON.parse(localStorage.getItem(storeKey));
       if (x && typeof x.title==='string' && x.title.length<=100 &&
         typeof x.from==='string'&& x.from.length<=13 && typeof x.to==='string'&&x.to.length<=13 &&
         typeof x.lines==='string'&&x.lines.length<=16000 && ['exact','measure'].includes(x.mode))
-        return x;
+        return {...x,batchCap:typeof x.batchCap==='string'&&x.batchCap.length<=13?x.batchCap:x.from};
     } catch { /* Private mode or file origins can disable storage. */ }
     return standard;
   }
@@ -252,7 +309,8 @@ if (typeof module==='object' && module.exports) module.exports=Crumbrail;
     return n;
   };
   function setState(x) {
-    state={...x};
+    state={...x,batchCap:x.batchCap??x.from};
+    $('capacity').value=state.batchCap;
     [$('name').value,$('from').value,$('to').value,box.value]=[x.title,x.from,x.to,x.lines];
     $(x.mode).checked=true;
     render();
@@ -322,6 +380,43 @@ if (typeof module==='object' && module.exports) module.exports=Crumbrail;
     }
     t.append(food,rail(r,rounded),right);return t;
   }
+  function renderSplit() {
+    split = null;
+    const panel = $('split-panel'), groups = $('split-groups'), notes = $('split-notes');
+    $('copy-plan').disabled = $('save-plan').disabled = true;
+    groups.replaceChildren(); notes.replaceChildren();
+    if (!panel.open) return;
+    let cap;
+    try { cap = core.servings(state.batchCap); } catch { /* Show a field-level error. */ }
+    $('capacity').setAttribute('aria-invalid', String(!cap));
+    $('capacity-error').textContent = cap ? '' : 'Enter a per-batch limit from ¼ to 1,000 servings.';
+    if (!data || !cap) {
+      $('split-summary').textContent = !data ? 'Enter a valid recipe and serving counts to plan batches.' : '';
+      return;
+    }
+    split = core.batchPlan(data.from, data.to, cap, data.rows);
+    $('split-summary').textContent = split.count === 1
+      ? 'One batch fits your limit: ' + core.servingsLabel(split.total) + '.'
+      : split.count + ' batches · ' + core.servingsLabel(split.total) + ' total';
+    for (const g of split.groups) {
+      const card = node('div','split-group'), head = node('header');
+      head.append(node('h3','',core.groupLabel(g)), node('p','',core.groupSize(g)));
+      const list = node('ul','split-items');
+      for (const item of g.items) {
+        const li = node('li');
+        li.append(node('span','',item.name), node('strong','',item.display));
+        list.append(li);
+      }
+      card.append(head,list); groups.append(card);
+    }
+    if (split.notes.length) {
+      const list = node('ul','split-notes-list');
+      for (const n of split.notes) list.append(node('li','',n));
+      notes.append(node('h3','split-notes-heading','Recipe notes'),list);
+    }
+    $('copy-plan').disabled = $('save-plan').disabled = false;
+  }
+  $('split-panel').addEventListener('toggle',renderSplit);
   function render() {
     const rounded=state.mode==='measure';
     $('mode-info').textContent=rounded?'Practical amounts in the same units. Any change of at least 5% is highlighted.':'Exact fractions for every ingredient. No kitchen rounding.';
@@ -330,6 +425,7 @@ if (typeof module==='object' && module.exports) module.exports=Crumbrail;
     out.replaceChildren(); summary.replaceChildren(); showErrors(result.errors);
     const hasNumber=result.items.some(r=>!r.note);
     data=from&&to&&hasNumber&&!result.errors.length?{...state,from,to,rows:result.items.map(r=>core.scale(r,core.div(to,from)))}:null;
+    renderSplit();
     $('copy').disabled=!data;$('save').disabled=!data;
     $('scale-key').hidden=!data;$('scale-key').querySelector('.round-mark').parentElement.hidden=!rounded;
     $('ratio').textContent=from&&to?core.format(core.div(to,from))+'×':'—';
@@ -348,10 +444,13 @@ if (typeof module==='object' && module.exports) module.exports=Crumbrail;
     out.append(fragment);
   }
   function edits() {
-    state={title:$('name').value,from:$('from').value,to:$('to').value,lines:box.value,mode:$('measure').checked?'measure':'exact'};
+    state={title:$('name').value,from:$('from').value,to:$('to').value,lines:box.value,batchCap:$('capacity').value,mode:$('measure').checked?'measure':'exact'};
     saveDraft();render();
   }
   fields.forEach(e=>e.addEventListener('input',edits));
+  $('capacity').addEventListener('input',()=>{
+    state.batchCap=$('capacity').value;saveDraft();renderSplit();
+  });
   document.querySelectorAll('[name=mode]').forEach(e=>e.addEventListener('change',edits));
   function replace(next,msg){
     undo={...state}; $('undo').hidden=false;
@@ -371,20 +470,25 @@ if (typeof module==='object' && module.exports) module.exports=Crumbrail;
     try {core.servings(str);}catch{show('That shortcut would exceed the serving range.');return;}
     $('to').value=str;edits();
   }));
-  $('copy').addEventListener('click',async ()=>{
-    if(!data)return;
-    const value=core.plain(data);
-    try {await navigator.clipboard.writeText(value);show('Recipe copied.');}
-    catch { $('copy-field').value=value; $('copy-dialog').showModal(); $('copy-field').focus(); $('copy-field').select(); }
-  });
-  $('copy-dialog').addEventListener('close',()=>$('copy').focus());
-  $('save').addEventListener('click',()=>{
-    if(!data)return;
-    const file=(data.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,72)||'scaled-recipe')+'.txt';
-    const url=URL.createObjectURL(new Blob([core.plain(data)],{type:'text/plain;charset=utf-8'}));
-    const a=node('a');a.href=url;a.download=file;document.body.append(a);a.click();a.remove();
-    setTimeout(()=>URL.revokeObjectURL(url),3000);show('Recipe text prepared for download.');
-  });
+  async function copyText(source,value,isPlan) {
+    copySource=source;
+    try {await navigator.clipboard.writeText(value);show(isPlan?'Batch plan copied.':'Recipe copied.');}
+    catch {
+      $('copy-title').textContent=isPlan?'Copy your batch plan':'Copy your recipe';
+      $('copy-field').value=value; $('copy-dialog').showModal(); $('copy-field').focus(); $('copy-field').select();
+    }
+  }
+  $('copy').addEventListener('click',()=>{if(data)copyText($('copy'),core.plain(data),false);});
+  $('copy-plan').addEventListener('click',()=>{if(split)copyText($('copy-plan'),core.batchText(data.title,split),true);});
+  $('copy-dialog').addEventListener('close',()=>copySource.focus());
+  function downloadText(value,isPlan) {
+    const base=data.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,72)||'scaled-recipe';
+    const url=URL.createObjectURL(new Blob([value],{type:'text/plain;charset=utf-8'}));
+    const a=node('a');a.href=url;a.download=base+(isPlan?'-batches':'')+'.txt';document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),3000);show(isPlan?'Batch plan prepared for download.':'Recipe text prepared for download.');
+  }
+  $('save').addEventListener('click',()=>{if(data)downloadText(core.plain(data),false);});
+  $('save-plan').addEventListener('click',()=>{if(split)downloadText(core.batchText(data.title,split),true);});
   setState(readSaved());
 })();
 </script>

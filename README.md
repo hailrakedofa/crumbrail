@@ -11,6 +11,7 @@ Crumbrail is an **offline recipe scaling calculator** for home cooks and batch p
 1. Open [Crumbrail.html](Crumbrail.html) on GitHub and click **Download raw file** (the download icon). Open the downloaded file in a modern browser. No install, server, login, or network access is needed.
 2. Try the preloaded batch or paste one ingredient per line. Type the original and target servings.
 3. Compare **Exact** and **Kitchen measures**, then **Copy recipe** or **Save .txt**.
+4. If your bowl, pan or mixer cannot hold the full recipe, open **Split into cooking batches** and enter the maximum servings it can hold. **Copy batch plan** or **Save batch plan .txt** gives you a separate prep sheet; the normal recipe export stays unchanged.
 
 [See the mobile layout](assets/preview-mobile.webp).
 
@@ -25,6 +26,17 @@ Crumbrail is an **offline recipe scaling calculator** for home cooks and batch p
 ```
 
 The optional `|` separates a custom unit from an ingredient name. Use `~` for notes and `#` for comments. Values can be decimal, fractional, or mixed (for example, `1½` and `1 1/2`). Use single amounts, not a range like “1–2.” A malformed line is highlighted and blocks exporting a partial recipe. Crumbrail accepts up to 100 ingredient/note lines and serving counts from ¼ to 1,000.
+
+## When the recipe won't fit in one pan
+
+Suppose you need the seven-serving maple oats example, but your pan fits **three servings**. Enter **3** for the maximum. Prepare these quantities **for each batch**, not once for the whole group:
+
+| Ingredient | Batches 1 and 2 (3 servings each) | Batch 3 (1 serving) | Whole recipe |
+| --- | ---: | ---: | ---: |
+| Rolled oats | 135 g each | 45 g | 315 g |
+| Flaky salt | 3/16 tsp each | 1/16 tsp | 7/16 tsp |
+
+The plan uses the original ingredient quantities, not rounded kitchen measurements, so its batches add up to the exact target. It groups identical full batches, lists a smaller final batch only when needed, and keeps recipe notes once at the end. Fractional serving limits such as `2 ½` work. Use a capacity you already know in servings; Crumbrail does not estimate pan volume, safe fill levels, or cook times.
 
 ## The measurement rails
 

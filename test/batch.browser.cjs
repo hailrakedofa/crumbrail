@@ -86,7 +86,11 @@ async function run() {
     await axe(p);
     await cap.fill('3');
     await p.reload();
-    await summ.click();same(await cap.inputValue(),'3','limit reopens from local draft');
+    await summ.click();
+    // The native details toggle is dispatched in a later task than its open attribute change.
+    // Wait for real rendered content, not a fixed delay, before reading a non-retrying count.
+    await groups.first().waitFor();
+    same(await cap.inputValue(),'3','limit reopens from local draft');
     same(await groups.count(),2);
     await p.getByRole('button',{name:'Corn salsa'}).click();same(await cap.inputValue(),'6','new example uses its own size');
     await p.getByRole('button',{name:'Undo last replacement'}).click();same(await cap.inputValue(),'3','undo restores previous size');
